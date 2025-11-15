@@ -544,9 +544,18 @@ def status():
         'queue_length': assistant.download_manager.download_queue.qsize()
     })
 
+# For local development
 if __name__ == '__main__':
     print("Starting Ultimate YouTube Assistant with Bulk Downloads & Progress Tracking")
     print("Open http://localhost:5000 in your browser")
     print("Features: Bulk Downloads, Real-time Progress, Voice Commands, File Upload")
 
     app.run(debug=True, host='0.0.0.0', port=5000)
+
+# For Vercel serverless deployment
+else:
+    # Export app for Vercel
+    def handler(event, context):
+        return app(event, context)
+
+    app.handler = handler
